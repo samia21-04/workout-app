@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5-Day Tone-Up Split | 24HR Ontario</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0707;
+    --surface: #120d0d;
+    --card: #1a1212;
+    --card2: #1f1515;
+    --maroon: #7d1a1a;
+    --maroon-light: #a02020;
+    --maroon-dark: #5a1010;
+    --gold: #c9993a;
+    --gold-light: #e8b84b;
+    --gold-dim: #8a6520;
+    --text: #f0e8e8;
+    --text-muted: #9a8585;
+    --text-dim: #6b5555;
+    --border: #2a1c1c;
+    --complete: #2d6e2d;
+    --complete-light: #3a8f3a;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); color:var(--text); font-family:'Outfit',sans-serif; min-height:100vh; overflow-x:hidden; }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg,#0f0909 0%,#1a0e0e 50%,#0f0909 100%);
+    border-bottom:2px solid var(--maroon-dark);
+    padding:16px 20px 12px;
+    position:sticky; top:0; z-index:100;
+    box-shadow:0 4px 30px rgba(0,0,0,.6);
+  }
+  .header-inner { max-width:700px; margin:0 auto; }
+  .header-top { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
+  .logo-area h1 { font-family:'Bebas Neue',sans-serif; font-size:24px; letter-spacing:3px; color:var(--gold-light); line-height:1; text-shadow:0 0 20px rgba(201,153,58,.3); }
+  .logo-area p { font-size:9px; letter-spacing:2px; color:var(--text-muted); text-transform:uppercase; margin-top:2px; }
+  .gym-badge { background:var(--maroon-dark); border:1px solid var(--maroon); border-radius:6px; padding:4px 10px; font-size:10px; letter-spacing:1px; color:var(--gold); text-transform:uppercase; }
+  .overall-progress { text-align:right; }
+  .overall-progress .pct { font-family:'Bebas Neue',sans-serif; font-size:28px; color:var(--gold-light); line-height:1; }
+  .overall-progress .lbl { font-size:9px; letter-spacing:1.5px; color:var(--text-muted); text-transform:uppercase; }
+  .overall-bar { height:4px; background:#2a1c1c; border-radius:2px; margin-top:6px; overflow:hidden; }
+  .overall-bar-fill { height:100%; background:linear-gradient(90deg,var(--maroon),var(--gold)); border-radius:2px; transition:width .4s ease; width:0%; }
+
+  /* TABS */
+  .tabs-wrap { overflow-x:auto; scrollbar-width:none; -ms-overflow-style:none; }
+  .tabs-wrap::-webkit-scrollbar { display:none; }
+  .tabs { display:flex; gap:4px; padding-bottom:2px; min-width:max-content; }
+  .tab-btn {
+    background:transparent; border:1px solid var(--border); border-radius:6px;
+    color:var(--text-muted); font-family:'Outfit',sans-serif; font-size:11px;
+    font-weight:500; letter-spacing:.5px; padding:6px 12px; cursor:pointer;
+    white-space:nowrap; transition:all .2s;
+  }
+  .tab-btn:hover { border-color:var(--maroon); color:var(--text); }
+  .tab-btn.active { background:var(--maroon); border-color:var(--maroon-light); color:#fff; font-weight:600; }
+  .tab-btn.hip { border-color:var(--gold-dim); color:var(--gold); }
+  .tab-btn.hip.active { background:linear-gradient(135deg,var(--maroon-dark),#4a300a); border-color:var(--gold); }
+
+  /* MAIN */
+  main { max-width:700px; margin:0 auto; padding:20px 16px 60px; }
+  .tab-panel { display:none; }
+  .tab-panel.active { display:block; }
+
+  /* SECTION HEADER */
+  .section-head {
+    display:flex; align-items:flex-start; justify-content:space-between;
+    margin-bottom:20px; padding-bottom:14px;
+    border-bottom:1px solid var(--border);
+  }
+  .section-head h2 { font-family:'Bebas Neue',sans-serif; font-size:30px; letter-spacing:2px; color:var(--gold-light); line-height:1; }
+  .section-head .sub { font-size:12px; color:var(--text-muted); margin-top:4px; letter-spacing:.5px; }
+  .progress-circle { position:relative; width:56px; height:56px; flex-shrink:0; }
+  .progress-circle svg { transform:rotate(-90deg); }
+  .progress-circle .track { fill:none; stroke:#2a1c1c; stroke-width:4; }
+  .progress-circle .fill { fill:none; stroke:var(--gold); stroke-width:4; stroke-linecap:round; stroke-dasharray:138; stroke-dashoffset:138; transition:stroke-dashoffset .4s ease; }
+  .progress-circle .pct-text { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-family:'Bebas Neue',sans-serif; font-size:14px; color:var(--gold-light); }
+
+  /* GROUP */
+  .group-label { font-size:10px; letter-spacing:2px; text-transform:uppercase; color:var(--text-muted); margin-bottom:8px; margin-top:20px; display:flex; align-items:center; gap:8px; }
+  .group-label::after { content:''; flex:1; height:1px; background:var(--border); }
+  .group-bar-row { display:flex; align-items:center; gap:8px; margin-bottom:16px; }
+  .group-bar { flex:1; height:3px; background:#2a1c1c; border-radius:2px; overflow:hidden; }
+  .group-bar-fill { height:100%; background:linear-gradient(90deg,var(--maroon),var(--gold-dim)); border-radius:2px; transition:width .3s ease; width:0%; }
+  .group-cnt { font-size:10px; color:var(--text-dim); font-variant-numeric:tabular-nums; min-width:28px; text-align:right; }
+
+  /* EXERCISE CARD */
+  .ex-card {
+    background:var(--card); border:1px solid var(--border); border-radius:10px;
+    margin-bottom:10px; overflow:hidden; transition:all .2s;
+  }
+  .ex-card:hover { border-color:#3a2525; }
+  .ex-card.done { background:#0e1e0e; border-color:#2d6e2d44; }
+  .ex-card.done .ex-name { color:#6aaa6a; text-decoration:line-through; text-decoration-color:#2d6e2d; }
+  .ex-card.done .ex-badge { background:var(--complete); color:#8fdf8f; }
+  .ex-top { display:flex; align-items:center; gap:12px; padding:12px 14px; cursor:pointer; }
+  .ex-num { font-family:'Bebas Neue',sans-serif; font-size:20px; color:var(--maroon-light); min-width:24px; line-height:1; }
+  .ex-info { flex:1; }
+  .ex-name { font-size:14px; font-weight:600; color:var(--text); line-height:1.2; }
+  .ex-machine { font-size:10px; color:var(--gold-dim); letter-spacing:.5px; margin-top:2px; }
+  .ex-badge {
+    background:var(--maroon-dark); color:var(--gold); border:1px solid var(--maroon);
+    border-radius:20px; padding:4px 10px; font-size:11px; font-weight:600;
+    white-space:nowrap; cursor:pointer; transition:all .2s; flex-shrink:0;
+  }
+  .ex-badge:hover { background:var(--maroon); transform:scale(1.04); }
+  .ex-chevron { color:var(--text-dim); font-size:12px; transition:transform .2s; margin-left:4px; }
+  .ex-card.open .ex-chevron { transform:rotate(180deg); }
+  .ex-details { display:none; padding:0 14px 14px 50px; }
+  .ex-card.open .ex-details { display:block; }
+  .ex-details p { font-size:12px; color:var(--text-muted); line-height:1.6; }
+  .ex-details .tip { font-size:11px; color:var(--gold-dim); margin-top:6px; font-style:italic; }
+
+  /* WARM-UP / COOL-DOWN cards */
+  .wu-card {
+    background:var(--card); border:1px solid var(--border); border-radius:10px;
+    margin-bottom:8px; padding:12px 14px; display:flex; align-items:center; gap:12px; cursor:pointer; transition:all .2s;
+  }
+  .wu-card:hover { border-color:#3a2525; }
+  .wu-card.done { background:#0e1e0e; border-color:#2d6e2d44; }
+  .wu-card.done .wu-name { color:#6aaa6a; text-decoration:line-through; text-decoration-color:#2d6e2d; }
+  .wu-num { font-family:'Bebas Neue',sans-serif; font-size:18px; color:var(--maroon-light); min-width:20px; }
+  .wu-name { font-size:13px; font-weight:500; flex:1; }
+  .wu-reps { font-size:11px; color:var(--text-muted); }
+  .wu-check { width:20px; height:20px; border-radius:50%; border:2px solid var(--border); display:flex; align-items:center; justify-content:center; font-size:11px; flex-shrink:0; transition:all .2s; }
+  .wu-card.done .wu-check { background:var(--complete); border-color:var(--complete-light); }
+
+  /* HIP FLEXOR */
+  .hip-tabs { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:18px; }
+  .hip-tab { background:transparent; border:1px solid var(--border); border-radius:6px; color:var(--text-muted); font-size:11px; font-family:'Outfit',sans-serif; font-weight:500; padding:5px 12px; cursor:pointer; transition:all .2s; }
+  .hip-tab:hover { border-color:var(--gold-dim); color:var(--gold); }
+  .hip-tab.active { background:linear-gradient(135deg,var(--maroon-dark),#4a300a); border-color:var(--gold); color:var(--gold-light); font-weight:600; }
+  .hip-panel { display:none; }
+  .hip-panel.active { display:block; }
+  .hx-card {
+    background:var(--card); border:1px solid var(--border); border-radius:10px;
+    margin-bottom:10px; overflow:hidden;
+  }
+  .hx-card.done { background:#0e1e0e; border-color:#2d6e2d44; }
+  .hx-card.done .hx-name { color:#6aaa6a; text-decoration:line-through; text-decoration-color:#2d6e2d; }
+  .hx-card.done .hx-badge { background:var(--complete); color:#8fdf8f; }
+  .hx-top { display:flex; align-items:center; gap:12px; padding:12px 14px; cursor:pointer; }
+  .hx-icon { font-size:20px; min-width:28px; }
+  .hx-info { flex:1; }
+  .hx-name { font-size:14px; font-weight:600; }
+  .hx-sub { font-size:10px; color:var(--text-muted); margin-top:2px; }
+  .hx-badge { background:var(--maroon-dark); color:var(--gold); border:1px solid var(--maroon); border-radius:20px; padding:4px 10px; font-size:11px; font-weight:600; cursor:pointer; transition:all .2s; flex-shrink:0; }
+  .hx-badge:hover { background:var(--maroon); transform:scale(1.04); }
+  .hx-details { display:none; padding:0 14px 14px 54px; }
+  .hx-card.open .hx-details { display:block; }
+  .hx-details p { font-size:12px; color:var(--text-muted); line-height:1.6; }
+  .hx-details .tip { font-size:11px; color:var(--gold-dim); margin-top:6px; font-style:italic; }
+
+  /* WEEKLY TABLE */
+  .week-table { width:100%; border-collapse:collapse; font-size:12px; }
+  .week-table th { background:var(--maroon-dark); color:var(--gold); font-size:10px; letter-spacing:1px; text-transform:uppercase; padding:8px 10px; text-align:left; }
+  .week-table td { padding:8px 10px; border-bottom:1px solid var(--border); color:var(--text-muted); }
+  .week-table tr:hover td { background:#1a1212; color:var(--text); }
+  .week-table .day { color:var(--text); font-weight:600; }
+  .week-table .focus { color:var(--gold-dim); }
+
+  /* INFO BOX */
+  .info-box { background:var(--card2); border:1px solid var(--maroon-dark); border-radius:10px; padding:14px 16px; margin-bottom:16px; }
+  .info-box h4 { font-size:11px; letter-spacing:1.5px; text-transform:uppercase; color:var(--gold); margin-bottom:6px; }
+  .info-box p { font-size:12px; color:var(--text-muted); line-height:1.6; }
+  .reset-btn { background:transparent; border:1px solid var(--border); border-radius:6px; color:var(--text-dim); font-size:10px; font-family:'Outfit',sans-serif; padding:5px 10px; cursor:pointer; transition:all .2s; }
+  .reset-btn:hover { border-color:var(--maroon); color:var(--text-muted); }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="header-top">
+      <div class="logo-area">
+        <h1>5-Day Tone-Up Split</h1>
+        <p>24 Hour Fitness · Ontario, CA</p>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px;">
+        <div class="gym-badge">⚡ Super-Sport</div>
+        <button class="reset-btn" onclick="resetAll()">Reset Day</button>
+      </div>
+    </div>
+    <div class="overall-bar"><div class="overall-bar-fill" id="overall-fill"></div></div>
+    <div class="tabs-wrap" style="margin-top:10px;">
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('warmup',this)">🔥 Warm-Up</button>
+        <button class="tab-btn" onclick="switchTab('day1',this)">Day 1 · Glutes &amp; Quads</button>
+        <button class="tab-btn" onclick="switchTab('day2',this)">Day 2 · Back &amp; Biceps</button>
+        <button class="tab-btn" onclick="switchTab('day3',this)">Day 3 · Glutes &amp; Hams</button>
+        <button class="tab-btn" onclick="switchTab('day4',this)">Day 4 · Tris &amp; Shoulders</button>
+        <button class="tab-btn" onclick="switchTab('day5',this)">Day 5 · Full Body</button>
+        <button class="tab-btn" onclick="switchTab('core',this)">🔥 Core</button>
+        <button class="tab-btn" onclick="switchTab('cooldown',this)">❄️ Cool-Down</button>
+        <button class="tab-btn hip" onclick="switchTab('hip',this)">🦋 Hip Flexor</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main>
+
+<!-- ═══════════ WARM-UP ═══════════ -->
+<div class="tab-panel active" id="tab-warmup">
+  <div class="section-head">
+    <div><h2>Dynamic Warm-Up</h2><div class="sub">5–8 min · Lower Body + Upper Body + Core Prep</div></div>
+    <div class="progress-circle"><svg viewBox="0 0 48 48" width="56" height="56"><circle class="track" cx="24" cy="24" r="22"/><circle class="fill" id="circ-warmup" cx="24" cy="24" r="22"/></svg><div class="pct-text" id="pct-warmup">0%</div></div>
+  </div>
+  <div class="group-label" data-group="warmup">Lower Body Activation</div>
+  <div class="group-bar-row"><div class="group-bar"><div class="group-bar-fill" id="bar-warmup-lo"></div></div><div class="group-cnt" id="cnt-warmup-lo">0/5</div></div>
+  <div data-group="warmup-lo">
+    <div class="wu-card" onclick="toggleWu(this)"><div class="wu-num">1</div><div class="wu-name">Leg Swings (Front to Back)</div><div class="wu-reps">15 each leg</div><div class="wu-check">✓</div></div>
+    <div class="wu-card" onclick="toggleWu(this)"><div class="wu-num">2</div><div class="wu-name">Hip Circles</div><div class="wu-reps">10 each direction</div><div class="wu-check">✓</div></div>
+    <div class="wu-card" onclick="toggleWu(this)"><div class="wu-num">3</div><div class="wu-name">Walking Lunges with Twist</div><div class="wu-reps">10 each side</div><div class="wu-check">✓</div></div>
+    <div class="wu-card" onclick="toggleWu(this)"><div class="wu-num">4</div><div class="wu-name">Bodyweight Squats</div><div class="wu-reps">15 reps</div><div class="wu-check">✓</div></div>
+    <div class="wu-card" onclick="toggleWu(this)"><div class="wu-num">5</div><div class="wu-name">Glute Bridges</div><div class="wu-reps">10–12 reps</div><div class="wu-check">✓</div></div>
+  </div>
+  <div class="group-label" data-group="warmup">Upper Body &amp; Core Prep</div>
+  <div class="group-bar-row"><div class="group-bar"><div class="group-bar-fill" id="bar-warmup-up"></div></div><div class="group-cnt" id="cnt-warmup-up">0/5</div></div>
+  <div data-group="warmup-up">
+    <div class="wu-card" onclick="toggleWu(this)"><div class="wu-num">6</div><div class="wu-name">Arm Circles</div><div class="wu-reps">15 forward / 15 backward</div><div class="wu-check">✓</div></div>
+    <div class="wu-card" onclick="toggleWu(this)"><div class="wu-num">7</div><div class="wu-name">Torso Twists</div><div class="wu-reps">20 reps</div><div class="wu-check">✓</div></div>
+    <div class="wu-card" onclick="toggleWu(this)"><div class="wu-num">8</div><div class="wu-name">Cat–Cow Stretch</div><div class="wu-reps">10 reps</div><div class="wu-check">✓</div></div>
+    <div class="wu-card" onclick="toggleWu(this)"><div class="wu-num">9</div><div class="wu-name">Inchworm Walkouts (with Plank Hold)</div><div class="wu-reps">5 reps</div><div class="wu-check">✓</div></div>
+    <div class="wu-card" onclick="toggleWu(this)"><div class="wu-num">10</div><div class="wu-name">Jumping Jacks or Jump Rope</div><div class="wu-reps">30 sec</div><div class="wu-check">✓</div></div>
+  </div>
+</div>
+
+<!-- ═══════════ DAY 1 ═══════════ -->
+<div class="tab-panel" id="tab-day1">
+  <div class="section-head">
+    <div><h2>Day 1 · Glutes &amp; Quads</h2><div class="sub">Machines at 24 Hour Fitness Ontario</div></div>
+    <div class="progress-circle"><svg viewBox="0 0 48 48" width="56" height="56"><circle class="track" cx="24" cy="24" r="22"/><circle class="fill" id="circ-day1" cx="24" cy="24" r="22"/></svg><div class="pct-text" id="pct-day1">0%</div></div>
+  </div>
+  <div data-group="day1">
+    <div class="group-label">Glute Focus</div>
+    <div class="group-bar-row"><div class="group-bar"><div class="group-bar-fill" id="bar-day1-g1"></div></div><div class="group-cnt" id="cnt-day1-g1">0/3</div></div>
+    <div data-group="day1-g1">
+      <div class="ex-card">
+        <div class="ex-top" onclick="toggleCard(this)">
+          <div class="ex-num">1</div>
+          <div class="ex-info"><div class="ex-name">Smith Machine Hip Thrust</div><div class="ex-machine">📍 Smith Machine — load bar at hip crease, bench behind you</div></div>
+          <div class="ex-badge" onclick="markDone(event,this)">4×12–15</div>
+          <div class="ex-chevron">▼</div>
+        </div>
+        <div class="ex-details"><p>Place upper back on a flat bench, bar across hip crease with pad. Drive hips up to parallel, squeeze glutes hard at top. Lock feet hip-width with knees tracking over toes.</p><p class="tip">💡 Smith Machine keeps bar path stable — great sub for barbell hip thrust.</p></div>
+      </div>
+      <div class="ex-card">
+        <div class="ex-top" onclick="toggleCard(this)">
+          <div class="ex-num">2</div>
+          <div class="ex-info"><div class="ex-name">Cable Kickbacks</div><div class="ex-machine">📍 Cable Machine — ankle strap, low pulley</div></div>
+          <div class="ex-badge" onclick="markDone(event,this)">3×15 ea</div>
+          <div class="ex-chevron">▼</div>
+        </div>
+        <div class="ex-details"><p>Attach ankle strap to low pulley. Hold cable tower for balance, kick leg straight back, squeezing glute at top. Keep hips square — no rotation.</p><p class="tip">💡 Light weight, full extension and squeeze wins here.</p></div>
+      </div>
+      <div class="ex-card">
+        <div class="ex-top" onclick="toggleCard(this)">
+          <div class="ex-num">3</div>
+          <div class="ex-info"><div class="ex-name">Hip Abductor Machine</div><div class="ex-machine">📍 Hip Abductor/Adductor Machine</div></div>
+          <div class="ex-badge" onclick="markDone(event,this)">3×20</div>
+          <div class="ex-chevron">▼</div>
+        </div>
+        <div class="ex-details"><p>Sit in abductor seat, press knees outward against pads. Control the return — don't let it slam. Lean slightly forward to shift emphasis to glute med.</p><p class="tip">💡 This targets glute medius — key for that rounded side shape.</p></div>
+      </div>
+    </div>
+
+    <div class="group-label">Quad Focus</div>
+    <div class="group-bar-row"><div class="group-bar"><div class="group-bar-fill" id="bar-day1-g2"></div></div><div class="group-cnt" id="cnt-day1-g2">0/3</div></div>
+    <div data-group="day1-g2">
+      <div class="ex-card">
+        <div class="ex-top" onclick="toggleCard(this)">
+          <div class="ex-num">4</div>
+          <div class="ex-info"><div class="ex-name">Leg Press (High &amp; Wide Foot)</div><div class="ex-machine">📍 Leg Press Machine</div></div>
+          <div class="ex-badge" onclick="markDone(event,this)">4×12</div>
+          <div class="ex-chevron">▼</div>
+        </div>
+        <div class="ex-details"><p>Place feet high and wide on platform to bias glutes + inner quads. Lower until knees reach ~90°, press through heels. Don't lock knees at top.</p><p class="tip">💡 High foot placement = more glute. Low placement = more quad. Mix it up.</p></div>
+      </div>
+      <div class="ex-card">
+        <div class="ex-top" onclick="toggleCard(this)">
+          <div class="ex-num">5</div>
+          <div class="ex-info"><div class="ex-name">Leg Extension Machine</div><div class="ex-machine">📍 Leg Extension Machine</div></div>
+          <div class="ex-badge" onclick="markDone(event,this)">3×15</div>
+          <div class="ex-chevron">▼</div>
+        </div>
+        <div class="ex-details"><p>Sit with pad just above ankles, extend legs fully and squeeze quads at top. Lower slowly (2–3 sec). Great isolation — don't use momentum.</p><p class="tip">💡 Squeeze hard at full extension for 1 sec each rep.</p></div>
+      </div>
+      <div class="ex-card">
+        <div class="ex-top" onclick="toggleCard(this)">
+          <div class="ex-num">6</div>
+          <div class="ex-info"><div class="ex-name">Bulgarian Split Squat (Dumbbell)</div><div class="ex-machine">📍 Dumbbell Rack + Bench</div></div>
+          <div class="ex-badge" onclick="markDone(event,this)">3×10 ea</div>
+          <div class="ex-chevron">▼</div>
+        </div>
+        <div class="ex-details"><p>Rear foot elevated on bench, front foot far enough forward that knee doesn't pass toes. Hold DBs at sides. Lower until front thigh is ~parallel. Push through front heel to rise.</p><p class="tip">💡 One of the best single-leg exercises for quad + glute. Start light to nail form.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ DAY 2 ═══════════ -->
+<div class="tab-panel" id="tab-day2">
+  <div class="section-head">
+    <div><h2>Day 2 · Back &amp; Biceps</h2><div class="sub">Hammer Strength + Cable + DBs</div></div>
+    <div class="progress-circle"><svg viewBox="0 0 48 48" width="56" height="56"><circle class="track" cx="24" cy="24" r="22"/><circle class="fill" id="circ-day2" cx="24" cy="24" r="22"/></svg><div class="pct-text" id="pct-day2">0%</div></div>
+  </div>
+  <div data-group="day2">
+    <div class="group-label">Back</div>
+    <div class="group-bar-row"><div class="group-bar"><div class="group-bar-fill" id="bar-day2-g1"></div></div><div class="group-cnt" id="cnt-day2-g1">0/4</div></div>
+    <div data-group="day2-g1">
+      <div class="ex-card">
+        <div class="ex-top" onclick="toggleCard(this)">
+          <div class="ex-num">1</div>
+          <div class="ex-info"><div class="ex-name">Lat Pulldown (Wide Grip)</div><div class="ex-machine">📍 Lat Pulldown Cable Machine</div></div>
+          <div class="ex-badge" onclick="markDone(event,this)">4×12</div>
+          <div class="ex-chevron">▼</div>
+        </div>
+        <div class="ex-details"><p>Use wide overhand grip. Pull bar to upper chest, leading with elbows. Lean back slightly. Hold 1 sec at bottom, then control back up.</p><p class="tip">💡 Think "elbows to back pockets" — don't let arms do all the work.</p></div>
+      </div>
+      <div class="ex-card">
+        <div class="ex-top" onclick="toggleCard(this)">
+          <div class="ex-num">2</div>
+          <div class="ex-info"><div class="ex-name">Seated Cable Row (Close Grip)</div><div class="ex-machine">📍 Cable Row Machine</div></div>
+          <div class="ex-badge" onclick="markDone(event,this)">4×12</div>
+          <div class="ex-chevron">▼</div>
+        </div>
+        <div class="ex-details"><p>Use close-grip attachment. Sit tall, pull handle to lower sternum. Squeeze shoulder blades together at the end. Slow return — 2–3 sec eccentric.</p><p class="tip">💡 Keep chest up the whole time — no rounding forward.</p></div>
+      </div>
+      <div class="ex-card">
+        <div class="ex-top" onclick="toggleCard(this)">
+          <div class="ex-num">3</div>
+          <div class="ex-info"><div class="ex-name">Hammer Strength High Row</div><div class="ex-machine">📍 Hammer Strength Machine — high row</div></div>
+          <div class="ex-badge" onclick="markDone(event,this)">3×12</div>
+          <div class="ex-chevron">▼</div>
+        </div>
+        <div class="ex-details"><p>Sit facing the pad, grab handles, row back driving elbows behind you. Squeeze lats at end position. Control the release fully.</p><p class="tip">💡 Hammer Strength allows unilateral loading — try one arm at a time for extra mind-muscle.</p></div>
+      </div>
+      <div class="ex-card">
+        <div class="ex-top" onclick="toggleCard(this)">
+          <div class="ex-num">4</div>
+          <div class="ex-info"><div class="ex-name">Single-Arm Dumbbell Row</div><div class="ex-machine">📍 Dumbbell Rack + Flat Bench</div></div>
+          <div class="ex-badge" onclick="markDone(event,this)">3×12 ea</div>
+          <div class="ex-chevron">▼</div>
+        </div>
+        <div class="ex-details"><p>Brace one hand and knee on bench. Row DB to hip, keeping elbow close. Full stretch at bottom, hard squeeze at top. Don't rotate hips.</p><p class="tip">💡 Heavy but controlled. Focus on feeling the lat — not just moving weight.</p></div>
+      </div>
+    </div>
+
+    <div class="group-label">Biceps</div>
+    <div class="group-bar-row"><div class="group-bar"><div class="group-bar-fill" id="bar-day2-g2"></div></div><div class="group-cnt" id="cnt-day2-g2">0/3</div></div>
+    <div data-group="day2-g2">
+      <div class="ex-card">
+        <div class="ex-top" onclick="toggleCard(this)">
+          <div class="ex-num">5</div>
+          <div class="ex-info"><div class="ex-name">Dumbbell Bicep Curls</div><div class="ex-machine">📍 Dumbbell Rack — 2–100 lbs available</div></div>
+          <div class="ex-badge" onclick="markDone(event,this)">3×12</div>
+          <div class="ex-chevron">▼</div>
+        </div>
+        <div class="ex-details"><p>Alternate arms or curl both. Supinate (rotate) wrist at top for full contraction. Slow 3-sec lower. Elbows pinned at sides — no swinging.</p><p class="tip">💡 Go lighter and slower. Momentum = wasted rep.</p></div>
+      </div>
+      <div class="ex-card">
+        <div class="ex-top" onclick="toggleCard(this)">
+          <div class="ex-num">6</div>
+          <div class="ex-info"><div class="ex-name">Cable Bicep Curl (EZ Bar)</div><div class="ex-machine">📍 Cable Machine — low pulley, EZ bar attachment</div></div>
+          <div class="ex-badge" onclick="markDone(event,this)">3×15</div>
+          <div class="ex-chevron">▼</div>
+        </div>
+        <div class="ex-details"><p>Stand close to cable, curl EZ bar up to chin. Keep constant tension — cable never goes slack. Lower 3 sec. Elbows locked forward.</p><p class="tip">💡 Cable keeps tension at the bottom that dumbbells lose — really effective for definition.</p></div>
+      </div>
+      <div class="ex-card">
+        <div class="ex-top" onclick="toggleCard(this)">
+          <div class="ex-num">7</div>
+          <div class="ex-info"><div class="ex-name">Hammer Curls</div><div class="ex-machine">📍 Dumbbell Rack</div></div>
+          <div class="ex-badge" onclick="markDone(event,this)">2×12 ea</div>
+          <div class="ex-chevron">▼</div>
+        </div>
+        <div class="ex-details"><p>Neutral grip (palms facing each other), curl one DB at a time. Hits brachialis + brachioradialis — fills out the arm and adds peak.</p><p class="tip">💡 Great finisher. Keep it slow — no swinging.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ DAY 3 ═══════════ -->
+<div class="tab-panel" id="tab-day3">
+  <div class="section-head">
+    <div><h2>Day 3 · Glutes &amp; Hamstrings</h2><div class="sub">Cable + Machines + DBs</div></div>
+    <div class="progress-circle"><svg viewBox="0 0 48 48" width="56" height="56"><circle class="track" cx="24" cy="24" r="22"/><circle class="fill" id="circ-day3" cx="24" cy="24" r="22"/></svg><div class="pct-text" id="pct-day3">0%</div></div>
+  </div>
+  <div data-group="day3">
+    <div class="group-label">Glutes</div>
+    <div class="group-bar-row"><div class="group-bar"><div class="group-bar-fill" id="bar-day3-g1"></div></div><div class="group-cnt" id="cnt-day3-g1">0/3</div></div>
+    <div data-group="day3-g1">
+      <div class="ex-card">
+        <div class="ex-top" onclick="toggleCard(this)">
+          <div class="ex-num">1</div>
+          <div class="ex-info"><div class="ex-name">Smith Machine Sumo Squat</div><div class="ex-machine">📍 Smith Machine — wide stance</div></div>
+          <div class="ex-badge" onclick="markDone(event,this)">4×12</div>
+          <div class="ex-chevron">▼</div>
+        </div>
+        <div class="ex-details"><p>Wide stance (outside hip-width), toes turned ~45°. Lower until thighs parallel. Drive through heels and push knees out. Hits inner glutes + adductors hard.</p><p class="tip">💡 Smith Machine keeps you safe while going deep — great for this movement.</p></div>
+      </div>
+      <div class="ex-card">
+        <div class="ex-top" onclick="toggleCard(this)">
+          <div class="ex-num">2</div>
+          <div class="ex-info"><div class="ex-name">Dumbbell Sumo Deadlift</div><div class="ex-machine">📍 Dumbbell Rack — one heavy DB, open floor</div></div>
+          <div class="ex-badge" onclick="markDone(event,this)">3×12</div>
+          <div class="ex-chevron">▼</div>
+        </div>
+        <div class="ex-details"><p>Stand wide, toes turned out ~45°. Hold one heavy DB vertically between legs. Hinge at hips, lowering DB while keeping chest tall. Drive hips forward to stand, squeezing glutes hard at the top. Same hip hinge pattern as a pull-through — no cable needed.</p><p class="tip">💡 Go heavy here. The wide stance shifts emphasis to inner glutes and adductors — great complement to the other glute work.</p></div>
+      </div>
+      <div class="ex-card">
+        <div class="ex-top" onclick="toggleCard(this)">
+          <div class="ex-num">3</div>
+          <div class="ex-info"><div class="ex-name">Hip Abductor Machine</div><div class="ex-machine">📍 Hip Abductor/Adductor Machine</div></div>
+          <div class="ex-badge" onclick="markDone(event,this)">3×20</div>
+          <div class="ex-chevron">▼</div>
+        </div>
+        <div class="ex-details"><p>Same as Day 1 but lean slightly forward. Slow controlled reps — 2 sec out, 2 sec return. This day focus on higher reps and pump.</p><p class="tip">💡 Lean forward increases glute med activation — tiny tweak, big difference.</p></div>
+      </div>
+    </div>
+
+    <div class="group-label">Hamstrings</div>
+    <div class="group-bar-row"><div class="group-bar"><div class="group-bar-fill" id="bar-day3-g2"></div></div><div class="group-cnt" id="cnt-day3-g2">0/3</div></div>
+    <div data-group="day3-g2">
+      <div class="ex-card">
+        <div class="ex-top" onclick="toggleCard(this)">
+          <div class="ex-num">4</div>
+          <div class="ex-info"><div class="ex-name">Lying Leg Curl Machine</div><div class="ex-machine">📍 Lying Leg Curl Machine</div></div>
+          <div class="ex-badge" onclick="markDone(event,this)">4×12</div>
+          <div class="ex-chevron">▼</div>
+        </div>
+        <div class="ex-details"><p>Lie face down, pad just above ankles. Curl heels toward glutes, squeeze hard at top. Lower 3 sec. Flex toes toward shin for more hamstring engagement.</p><p class="tip">💡 Best isolation movement for hamstrings at 24 Hour. Slow eccentric = more growth.</p></div>
+      </div>
+      <div class="ex-card">
+        <div class="ex-top" onclick="toggleCard(this)">
+          <div class="ex-num">5</div>
+          <div class="ex-info"><div class="ex-name">Romanian Deadlift (Dumbbell)</div><div class="ex-machine">📍 Dumbbell Rack — open floor space</div></div>
+          <div class="ex-badge" onclick="markDone(event,this)">4×10</div>
+          <div class="ex-chevron">▼</div>
+        </div>
+        <div class="ex-details"><p>Hold DBs in front of thighs. Hinge at hips, pushing them back. Lower DBs along legs until you feel hamstring stretch. Drive hips forward to stand. Soft knee bend throughout.</p><p class="tip">💡 Hip flexor safe — no deep knee bend. Great hamstring stretch under load.</p></div>
+      </div>
+      <div class="ex-card">
+        <div class="ex-top" onclick="toggleCard(this)">
+          <div class="ex-num">6</div>
+          <div class="ex-info"><div class="ex-name">Seated Leg Curl Machine</div><div class="ex-machine">📍 Seated Leg Curl Machine</div></div>
+          <div class="ex-badge" onclick="markDone(event,this)">3×15</div>
+          <div class="ex-chevron">▼</div>
+        </div>
+        <div class="ex-details"><p>Sit with pad above ankles, thighs secured. Curl legs down as far as possible. Hold 1 sec. Slow return. Seated position stretches hamstrings at hip — hits differently than lying curl.</p><p class="tip">💡 Pair with lying curl for full hamstring development — different angles, different heads.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ DAY 4 ═══════════ -->
+<div class="tab-panel" id="tab-day4">
+  <div class="section-head">
+    <div><h2>Day 4 · Triceps &amp; Shoulders</h2><div class="sub">Cable + Dumbbells + Machines</div></div>
+    <div class="progress-circle"><svg viewBox="0 0 48 48" width="56" height="56"><circle class="track" cx="24" cy="24" r="22"/><circle class="fill" id="circ-day4" cx="24" cy="24" r="22"/></svg><div class="pct-text" id="pct-day4">0%</div></div>
+  </div>
+  <div data-group="day4">
+    <div class="group-label">Shoulders</div>
+    <div class="group-bar-row"><div class="group-bar"><div class="group-bar-fill" id="bar-day4-g1"></div></div><div class="group-cnt" id="cnt-day4-g1">0/3</div></div>
+    <div data-group="day4-g1">
+      <div class="ex-card">
+        <div class="ex-top" onclick="toggleCard(this)">
+          <div class="ex-num">1</div>
+          <div class="ex-info"><div class="ex-name">Dumbbell Shoulder Press</div><div class="ex-machine">📍 Adjustable Bench — incline to 90°</div></div>
+          <div class="ex-badge" onclick="markDone(event,this)">4×12</div>
+          <div class="ex-chevron">▼</div>
+        </div>
+        <div class="ex-details"><p>Sit upright, DBs at ear height. Press overhead until arms almost fully extended. Controlled lower to start. Don't arch back — brace core throughout.</p><p class="tip">💡 24 Hour has adjustable benches — set to 90° for strict press. Don't use momentum.</p></div>
+      </div>
+      <div class="ex-card">
+        <div class="ex-top" onclick="toggleCard(this)">
+          <div class="ex-num">2</div>
+          <div class="ex-info"><div class="ex-name">Cable Lateral Raise</div><div class="ex-machine">📍 Cable Machine — low pulley, D-ring</div></div>
+          <div class="ex-badge" onclick="markDone(event,this)">3×15 ea</div>
+          <div class="ex-chevron">▼</div>
+        </div>
+        <div class="ex-details"><p>Stand sideways to cable, D-ring in far hand. Raise arm out to side to shoulder height. Cable keeps tension all the way through — unlike dumbbells. Slow and controlled.</p><p class="tip">💡 Cable lateral raises > dumbbell laterals for building the side delt cap.</p></div>
+      </div>
+      <div class="ex-card">
+        <div class="ex-top" onclick="toggleCard(this)">
+          <div class="ex-num">3</div>
+          <div class="ex-info"><div class="ex-name">Rear Delt Fly (Pec Deck Reverse)</div><div class="ex-machine">📍 Pec Deck / Rear Delt Machine — seat reversed</div></div>
+          <div class="ex-badge" onclick="markDone(event,this)">3×15</div>
+          <div class="ex-chevron">▼</div>
+        </div>
+        <div class="ex-details"><p>Sit facing the pad, grab handles wide. Open arms out wide, squeezing rear delts. Slow return. Rear delts are often undertrained — focus on the squeeze.</p><p class="tip">💡 Keep elbows slightly bent, lead with elbows NOT hands.</p></div>
+      </div>
+    </div>
+
+    <div class="group-label">Triceps</div>
+    <div class="group-bar-row"><div class="group-bar"><div class="group-bar-fill" id="bar-day4-g2"></div></div><div class="group-cnt" id="cnt-day4-g2">0/3</div></div>
+    <div data-group="day4-g2">
+      <div class="ex-card">
+        <div class="ex-top" onclick="toggleCard(this)">
+          <div class="ex-num">4</div>
+          <div class="ex-info"><div class="ex-name">Cable Tricep Pushdown (Rope)</div><div class="ex-machine">📍 Cable Machine — high pulley, rope attachment</div></div>
+          <div class="ex-badge" onclick="markDone(event,this)">4×15</div>
+          <div class="ex-chevron">▼</div>
+        </div>
+        <div class="ex-details"><p>Grip rope, elbows pinned to sides. Push down and flare hands apart at the bottom. Full extension, squeeze triceps hard. Slow 2-sec return.</p><p class="tip">💡 Flaring the rope at bottom = full lateral head contraction. Don't skip it.</p></div>
+      </div>
+      <div class="ex-card">
+        <div class="ex-top" onclick="toggleCard(this)">
+          <div class="ex-num">5</div>
+          <div class="ex-info"><div class="ex-name">Overhead Cable Tricep Extension</div><div class="ex-machine">📍 Cable Machine — high pulley, rope</div></div>
+          <div class="ex-badge" onclick="markDone(event,this)">3×12</div>
+          <div class="ex-chevron">▼</div>
+        </div>
+        <div class="ex-details"><p>Face away from cable, rope behind head. Extend arms forward overhead. Long head of tricep gets stretched — great for overall mass. Keep upper arms still.</p><p class="tip">💡 Hits the long head (biggest part of tricep) that pushdown misses.</p></div>
+      </div>
+      <div class="ex-card">
+        <div class="ex-top" onclick="toggleCard(this)">
+          <div class="ex-num">6</div>
+          <div class="ex-info"><div class="ex-name">Dumbbell Skull Crusher</div><div class="ex-machine">📍 Flat Bench + Dumbbells</div></div>
+          <div class="ex-badge" onclick="markDone(event,this)">3×12</div>
+          <div class="ex-chevron">▼</div>
+        </div>
+        <div class="ex-details"><p>Lie flat, DBs over chest with neutral grip. Lower DBs beside ears by bending elbows only. Press back up. Keep upper arms vertical throughout — no flaring.</p><p class="tip">💡 Light weight here. Go slow — this one taxes the triceps tendon if rushed.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ DAY 5 ═══════════ -->
+<div class="tab-panel" id="tab-day5">
+  <div class="section-head">
+    <div><h2>Day 5 · Full Body</h2><div class="sub">Hack Squat replaces Back Squat · Hip Flexor Friendly</div></div>
+    <div class="progress-circle"><svg viewBox="0 0 48 48" width="56" height="56"><circle class="track" cx="24" cy="24" r="22"/><circle class="fill" id="circ-day5" cx="24" cy="24" r="22"/></svg><div class="pct-text" id="pct-day5">0%</div></div>
+  </div>
+  <div class="info-box"><h4>⚠️ Hip Flexor Note</h4><p>Hack Squat is your primary squat sub today — the angled sled keeps your torso upright reducing hip flexor stress. See the Hip Flexor tab for full substitute guide.</p></div>
+  <div data-group="day5">
+    <div class="group-label">Lower Body</div>
+    <div class="group-bar-row"><div class="group-bar"><div class="group-bar-fill" id="bar-day5-g1"></div></div><div class="group-cnt" id="cnt-day5-g1">0/3</div></div>
+    <div data-group="day5-g1">
+      <div class="ex-card">
+        <div class="ex-top" onclick="toggleCard(this)">
+          <div class="ex-num">1</div>
+          <div class="ex-info"><div class="ex-name">Hack Squat Machine</div><div class="ex-machine">📍 Hack Squat Machine — angled sled</div></div>
+          <div class="ex-badge" onclick="markDone(event,this)">4×10</div>
+          <div class="ex-chevron">▼</div>
+        </div>
+        <div class="ex-details"><p>Feet shoulder-width on platform, back flat against pad. Lower until knees ~90° or deeper if comfortable. Drive through heels to press up. Hip flexors stay out of it thanks to sled angle.</p><p class="tip">💡 PRIMARY BACK SQUAT SUBSTITUTE. Keeps torso upright = zero hip flexor impingement.</p></div>
+      </div>
+      <div class="ex-card">
+        <div class="ex-top" onclick="toggleCard(this)">
+          <div class="ex-num">2</div>
+          <div class="ex-info"><div class="ex-name">Lying Leg Curl Machine</div><div class="ex-machine">📍 Lying Leg Curl Machine</div></div>
+          <div class="ex-badge" onclick="markDone(event,this)">3×12</div>
+          <div class="ex-chevron">▼</div>
+        </div>
+        <div class="ex-details"><p>Pad just above ankles. Curl heels toward glutes, squeeze hard. 3-sec eccentric. Flex toes for extra hamstring engagement.</p><p class="tip">💡 Keeps hamstring work flowing without taxing hip flexors.</p></div>
+      </div>
+      <div class="ex-card">
+        <div class="ex-top" onclick="toggleCard(this)">
+          <div class="ex-num">3</div>
+          <div class="ex-info"><div class="ex-name">Goblet Squat (Dumbbell)</div><div class="ex-machine">📍 Dumbbell Rack — open floor</div></div>
+          <div class="ex-badge" onclick="markDone(event,this)">3×15</div>
+          <div class="ex-chevron">▼</div>
+        </div>
+        <div class="ex-details"><p>Hold one DB vertically at chest. Squat deep keeping chest tall. Weight in front acts as counterbalance — great for depth. Knees track over toes.</p><p class="tip">💡 Hip flexor friendly — upright torso position minimizes impingement.</p></div>
+      </div>
+    </div>
+
+    <div class="group-label">Upper Body</div>
+    <div class="group-bar-row"><div class="group-bar"><div class="group-bar-fill" id="bar-day5-g2"></div></div><div class="group-cnt" id="cnt-day5-g2">0/3</div></div>
+    <div data-group="day5-g2">
+      <div class="ex-card">
+        <div class="ex-top" onclick="toggleCard(this)">
+          <div class="ex-num">4</div>
+          <div class="ex-info"><div class="ex-name">Chest Press Machine (Hammer Strength)</div><div class="ex-machine">📍 Hammer Strength Chest Press</div></div>
+          <div class="ex-badge" onclick="markDone(event,this)">3×12</div>
+          <div class="ex-chevron">▼</div>
+        </div>
+        <div class="ex-details"><p>Adjust seat so handles are at mid-chest. Press fully forward, squeeze chest at end. Slow controlled return. Hammer Strength allows independent arm movement.</p><p class="tip">💡 Safer than barbell bench for solo lifters — no spotter needed.</p></div>
+      </div>
+      <div class="ex-card">
+        <div class="ex-top" onclick="toggleCard(this)">
+          <div class="ex-num">5</div>
+          <div class="ex-info"><div class="ex-name">Lat Pulldown (Neutral/Close Grip)</div><div class="ex-machine">📍 Lat Pulldown Cable Machine</div></div>
+          <div class="ex-badge" onclick="markDone(event,this)">3×12</div>
+          <div class="ex-chevron">▼</div>
+        </div>
+        <div class="ex-details"><p>Use a close neutral-grip attachment. Pull to chin level. Different angle than Day 2's wide grip — targets lower lats more. Full stretch at top.</p><p class="tip">💡 Variety in grip = more complete lat development.</p></div>
+      </div>
+      <div class="ex-card">
+        <div class="ex-top" onclick="toggleCard(this)">
+          <div class="ex-num">6</div>
+          <div class="ex-info"><div class="ex-name">Dumbbell Lateral Raise + Front Raise (Superset)</div><div class="ex-machine">📍 Dumbbell Rack — light weight</div></div>
+          <div class="ex-badge" onclick="markDone(event,this)">3×12+12</div>
+          <div class="ex-chevron">▼</div>
+        </div>
+        <div class="ex-details"><p>Immediately after 12 lateral raises, do 12 front raises without rest. Lateral hits side delt, front hits anterior delt. Rest 60 sec between supersets.</p><p class="tip">💡 Use lighter weight than you think — these muscles fatigue fast in a superset.</p></div>
+      </div>
+    </div>
+
+    <div class="group-label">Core Finisher</div>
+    <div class="group-bar-row"><div class="group-bar"><div class="group-bar-fill" id="bar-day5-g3"></div></div><div class="group-cnt" id="cnt-day5-g3">0/2</div></div>
+    <div data-group="day5-g3">
+      <div class="ex-card">
+        <div class="ex-top" onclick="toggleCard(this)">
+          <div class="ex-num">7</div>
+          <div class="ex-info"><div class="ex-name">Cable Crunch (Kneeling)</div><div class="ex-machine">📍 Cable Machine — high pulley, rope</div></div>
+          <div class="ex-badge" onclick="markDone(event,this)">3×15</div>
+          <div class="ex-chevron">▼</div>
+        </div>
+        <div class="ex-details"><p>Kneel facing cable, rope behind head. Crunch down rounding your spine toward your knees. Hold 1 sec at bottom. Slow return. Do NOT pull with arms — it's all core.</p><p class="tip">💡 Loaded ab exercise beats regular crunches for building core definition.</p></div>
+      </div>
+      <div class="ex-card">
+        <div class="ex-top" onclick="toggleCard(this)">
+          <div class="ex-num">8</div>
+          <div class="ex-info"><div class="ex-name">Plank Hold</div><div class="ex-machine">📍 Turf Zone or open floor mat</div></div>
+          <div class="ex-badge" onclick="markDone(event,this)">3×45s</div>
+          <div class="ex-chevron">▼</div>
+        </div>
+        <div class="ex-details"><p>Forearms and toes. Body in a straight line — don't let hips drop or pike. Brace like you're about to take a punch. Breathe normally.</p><p class="tip">💡 24 Hour's turf zone is perfect for this — more comfortable than bare floor.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ CORE ═══════════ -->
+<div class="tab-panel" id="tab-core">
+  <div class="section-head">
+    <div><h2>Core Training</h2><div class="sub">3–4x per week · Add to end of any workout day</div></div>
+    <div class="progress-circle"><svg viewBox="0 0 48 48" width="56" height="56"><circle class="track" cx="24" cy="24" r="22"/><circle class="fill" id="circ-core" cx="24" cy="24" r="22"/></svg><div class="pct-text" id="pct-core">0%</div></div>
+  </div>
+  <div class="info-box"><h4>📍 Where to do this at 24 Hour Ontario</h4><p>Use the turf zone, mat area, or cable machines depending on the exercise. All equipment listed is available at the Ontario Super-Sport location.</p></div>
+
+  <div data-group="core">
+    <div class="group-label">Weighted Core — Strength & Definition</div>
+    <div class="group-bar-row"><div class="group-bar"><div class="group-bar-fill" id="bar-core-g1"></div></div><div class="group-cnt" id="cnt-core-g1">0/4</div></div>
+    <div data-group="core-g1">
+      <div class="ex-card">
+        <div class="ex-top" onclick="toggleCard(this)">
+          <div class="ex-num">1</div>
+          <div class="ex-info"><div class="ex-name">Cable Crunch (Kneeling)</div><div class="ex-machine">📍 Cable Machine — high pulley, rope attachment</div></div>
+          <div class="ex-badge" onclick="markDone(event,this)">4×15</div>
+          <div class="ex-chevron">▼</div>
+        </div>
+        <div class="ex-details"><p>Kneel facing cable, rope behind head. Crunch down rounding spine toward knees — think about bringing your chest to your thighs. Hold 1 sec at the bottom. Slow controlled return. Arms stay still — all core.</p><p class="tip">💡 This is the best weighted ab exercise in the gym. More effective than any crunch variation.</p></div>
+      </div>
+      <div class="ex-card">
+        <div class="ex-top" onclick="toggleCard(this)">
+          <div class="ex-num">2</div>
+          <div class="ex-info"><div class="ex-name">Cable Woodchop (High to Low)</div><div class="ex-machine">📍 Cable Machine — high pulley, D-ring or rope</div></div>
+          <div class="ex-badge" onclick="markDone(event,this)">3×12 ea</div>
+          <div class="ex-chevron">▼</div>
+        </div>
+        <div class="ex-details"><p>Stand sideways to cable, grab handle with both hands. Pull diagonally down across body toward opposite hip in a chopping motion. Rotate through your torso — not your arms. Control the return.</p><p class="tip">💡 Hits obliques and rotational core — the muscles that give you that defined waist.</p></div>
+      </div>
+      <div class="ex-card">
+        <div class="ex-top" onclick="toggleCard(this)">
+          <div class="ex-num">3</div>
+          <div class="ex-info"><div class="ex-name">Ab Crunch Machine</div><div class="ex-machine">📍 Ab Crunch Machine — selectorized</div></div>
+          <div class="ex-badge" onclick="markDone(event,this)">3×20</div>
+          <div class="ex-chevron">▼</div>
+        </div>
+        <div class="ex-details"><p>Sit in machine, arms crossed over pads or gripping handles. Crunch forward rounding your lower back off the pad. Hold 1 sec. Slow return — don't let the weight stack slam. Keep light enough to feel the burn not just move the weight.</p><p class="tip">💡 Higher reps here. The pump in your abs = the stimulus for definition.</p></div>
+      </div>
+      <div class="ex-card">
+        <div class="ex-top" onclick="toggleCard(this)">
+          <div class="ex-num">4</div>
+          <div class="ex-info"><div class="ex-name">Hanging Knee Raise</div><div class="ex-machine">📍 Pull-Up Bar / Captain's Chair</div></div>
+          <div class="ex-badge" onclick="markDone(event,this)">3×15</div>
+          <div class="ex-chevron">▼</div>
+        </div>
+        <div class="ex-details"><p>Hang from bar or use captain's chair. Bring knees up toward chest rounding your lower back at the top — don't just swing your legs. Lower slowly. For more challenge, straighten legs to a leg raise.</p><p class="tip">💡 Lower ab focus. The key is the posterior pelvic tilt at the top — curl your hips up, don't just lift your knees.</p></div>
+      </div>
+    </div>
+
+    <div class="group-label">Stability & Anti-Rotation — Functional Core</div>
+    <div class="group-bar-row"><div class="group-bar"><div class="group-bar-fill" id="bar-core-g2"></div></div><div class="group-cnt" id="cnt-core-g2">0/3</div></div>
+    <div data-group="core-g2">
+      <div class="ex-card">
+        <div class="ex-top" onclick="toggleCard(this)">
+          <div class="ex-num">5</div>
+          <div class="ex-info"><div class="ex-name">Plank Hold</div><div class="ex-machine">📍 Turf Zone or mat area</div></div>
+          <div class="ex-badge" onclick="markDone(event,this)">3×45s</div>
+          <div class="ex-chevron">▼</div>
+        </div>
+        <div class="ex-details"><p>Forearms and toes, body in a straight line. Squeeze glutes, brace abs like you're about to take a punch, and breathe normally. Hips stay level — no piking or sagging. Progressively add time each week.</p><p class="tip">💡 If 45 sec feels easy, add a plate on your back or try a single-leg variation.</p></div>
+      </div>
+      <div class="ex-card">
+        <div class="ex-top" onclick="toggleCard(this)">
+          <div class="ex-num">6</div>
+          <div class="ex-info"><div class="ex-name">Dead Bug</div><div class="ex-machine">📍 Mat area or turf zone</div></div>
+          <div class="ex-badge" onclick="markDone(event,this)">3×10 ea</div>
+          <div class="ex-chevron">▼</div>
+        </div>
+        <div class="ex-details"><p>Lie on back, arms pointing up, knees bent at 90°. Press your lower back flat into the floor — keep it there the whole time. Lower opposite arm + leg slowly until just above the floor. Return and switch sides. Breathe out as you lower.</p><p class="tip">💡 Slow is hard. If your lower back arches off the floor you've gone too far — shorten the range.</p></div>
+      </div>
+      <div class="ex-card">
+        <div class="ex-top" onclick="toggleCard(this)">
+          <div class="ex-num">7</div>
+          <div class="ex-info"><div class="ex-name">Pallof Press</div><div class="ex-machine">📍 Cable Machine — mid-pulley, D-ring</div></div>
+          <div class="ex-badge" onclick="markDone(event,this)">3×12 ea</div>
+          <div class="ex-chevron">▼</div>
+        </div>
+        <div class="ex-details"><p>Stand sideways to cable, feet shoulder-width. Hold D-ring at chest, then press straight out in front and hold 2 sec. The cable will try to rotate you — resist it completely. Pull back to chest. Don't let your body twist at all.</p><p class="tip">💡 Anti-rotation = the most functional core training. Protects your spine and builds deep core stability.</p></div>
+      </div>
+    </div>
+
+    <div class="group-label">Obliques & Waist</div>
+    <div class="group-bar-row"><div class="group-bar"><div class="group-bar-fill" id="bar-core-g3"></div></div><div class="group-cnt" id="cnt-core-g3">0/3</div></div>
+    <div data-group="core-g3">
+      <div class="ex-card">
+        <div class="ex-top" onclick="toggleCard(this)">
+          <div class="ex-num">8</div>
+          <div class="ex-info"><div class="ex-name">Russian Twists (Dumbbell)</div><div class="ex-machine">📍 Mat area — one light DB</div></div>
+          <div class="ex-badge" onclick="markDone(event,this)">3×20 ea</div>
+          <div class="ex-chevron">▼</div>
+        </div>
+        <div class="ex-details"><p>Sit on floor, knees bent, lean back ~45°. Hold DB with both hands. Rotate side to side tapping the DB to the floor each time. Feet can be elevated for more challenge. Keep lower back from rounding.</p><p class="tip">💡 Light weight, full rotation, controlled pace. This is about range of motion not speed.</p></div>
+      </div>
+      <div class="ex-card">
+        <div class="ex-top" onclick="toggleCard(this)">
+          <div class="ex-num">9</div>
+          <div class="ex-info"><div class="ex-name">Side Plank Hip Dip</div><div class="ex-machine">📍 Mat or turf zone</div></div>
+          <div class="ex-badge" onclick="markDone(event,this)">3×15 ea</div>
+          <div class="ex-chevron">▼</div>
+        </div>
+        <div class="ex-details"><p>Get into a side plank on your forearm. Lower your hip toward the floor then lift back up past neutral. Slow and controlled — each dip is one rep. Keep your body in a straight line throughout.</p><p class="tip">💡 One of the best exercises for oblique definition and lateral waist tightening.</p></div>
+      </div>
+      <div class="ex-card">
+        <div class="ex-top" onclick="toggleCard(this)">
+          <div class="ex-num">10</div>
+          <div class="ex-info"><div class="ex-name">Bicycle Crunch</div><div class="ex-machine">📍 Mat or turf zone</div></div>
+          <div class="ex-badge" onclick="markDone(event,this)">3×20 ea</div>
+          <div class="ex-chevron">▼</div>
+        </div>
+        <div class="ex-details"><p>Lie on back, hands lightly behind head. Bring opposite elbow to knee while extending the other leg. Rotate through your torso — not just your elbow. Slow enough to feel the oblique working each rep.</p><p class="tip">💡 Don't rush these. Slow bicycle crunches destroy the obliques way more than fast ones.</p></div>
+      </div>
+    </div>
+
+    <div class="group-label">Recommended Schedule</div>
+    <div class="info-box" style="margin-top:8px;">
+      <h4>📋 When to Add Core</h4>
+      <p>
+        <strong style="color:var(--gold)">Day 1 (Glutes & Quads):</strong> Weighted Core — Cable Crunch + Hanging Knee Raise<br><br>
+        <strong style="color:var(--gold)">Day 2 (Back & Biceps):</strong> Stability — Dead Bug + Pallof Press<br><br>
+        <strong style="color:var(--gold)">Day 3 (Glutes & Hams):</strong> Obliques — Russian Twists + Side Plank Hip Dip<br><br>
+        <strong style="color:var(--gold)">Day 4 (Tris & Shoulders):</strong> Rest core or light Plank + Bicycle Crunch<br><br>
+        <strong style="color:var(--gold)">Day 5 (Full Body):</strong> Full core circuit — pick 3–4 from any group above
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ COOL-DOWN ═══════════ -->
+<div class="tab-panel" id="tab-cooldown">
+  <div class="section-head">
+    <div><h2>Cool-Down</h2><div class="sub">8–10 min · Static Stretching + Foam Roll</div></div>
+    <div class="progress-circle"><svg viewBox="0 0 48 48" width="56" height="56"><circle class="track" cx="24" cy="24" r="22"/><circle class="fill" id="circ-cooldown" cx="24" cy="24" r="22"/></svg><div class="pct-text" id="pct-cooldown">0%</div></div>
+  </div>
+  <div class="info-box"><h4>📍 24HR Facility Tip</h4><p>Use the turf zone or stretching area near the foam rollers. 24 Hour Fitness Ontario has dedicated stretch/recovery space — take advantage of it!</p></div>
+  <div class="group-label" data-group="cooldown">Static Stretches</div>
+  <div class="group-bar-row"><div class="group-bar"><div class="group-bar-fill" id="bar-cooldown-s"></div></div><div class="group-cnt" id="cnt-cooldown-s">0/5</div></div>
+  <div data-group="cooldown-s">
+    <div class="wu-card" onclick="toggleWu(this)"><div class="wu-num">1</div><div class="wu-name">Standing Quad Stretch</div><div class="wu-reps">30 sec each</div><div class="wu-check">✓</div></div>
+    <div class="wu-card" onclick="toggleWu(this)"><div class="wu-num">2</div><div class="wu-name">Seated Hamstring Stretch</div><div class="wu-reps">30 sec each</div><div class="wu-check">✓</div></div>
+    <div class="wu-card" onclick="toggleWu(this)"><div class="wu-num">3</div><div class="wu-name">Figure-4 Glute Stretch (lying)</div><div class="wu-reps">30–45 sec each</div><div class="wu-check">✓</div></div>
+    <div class="wu-card" onclick="toggleWu(this)"><div class="wu-num">4</div><div class="wu-name">Chest + Bicep Doorframe Stretch</div><div class="wu-reps">30 sec</div><div class="wu-check">✓</div></div>
+    <div class="wu-card" onclick="toggleWu(this)"><div class="wu-num">5</div><div class="wu-name">Child's Pose (Lat Stretch)</div><div class="wu-reps">45 sec</div><div class="wu-check">✓</div></div>
+  </div>
+  <div class="group-label" data-group="cooldown">Foam Rolling</div>
+  <div class="group-bar-row"><div class="group-bar"><div class="group-bar-fill" id="bar-cooldown-f"></div></div><div class="group-cnt" id="cnt-cooldown-f">0/3</div></div>
+  <div data-group="cooldown-f">
+    <div class="wu-card" onclick="toggleWu(this)"><div class="wu-num">6</div><div class="wu-name">Foam Roll Quads</div><div class="wu-reps">30–45 sec each leg</div><div class="wu-check">✓</div></div>
+    <div class="wu-card" onclick="toggleWu(this)"><div class="wu-num">7</div><div class="wu-name">Foam Roll IT Band / Glutes</div><div class="wu-reps">30–45 sec each side</div><div class="wu-check">✓</div></div>
+    <div class="wu-card" onclick="toggleWu(this)"><div class="wu-num">8</div><div class="wu-name">Foam Roll Upper Back</div><div class="wu-reps">30 sec</div><div class="wu-check">✓</div></div>
+  </div>
+</div>
+
+<!-- ═══════════ HIP FLEXOR ═══════════ -->
+<div class="tab-panel" id="tab-hip">
+  <div class="section-head">
+    <div><h2>Hip Flexor Care</h2><div class="sub">Squat subs · Daily stretches · Strengthening · Weekly plan</div></div>
+  </div>
+  <div class="hip-tabs">
+    <button class="hip-tab active" onclick="switchHip('subs',this)">🔄 Squat Substitutes</button>
+    <button class="hip-tab" onclick="switchHip('stretch',this)">🧘 Daily Stretches</button>
+    <button class="hip-tab" onclick="switchHip('strength',this)">💪 Strengthening</button>
+    <button class="hip-tab" onclick="switchHip('weekly',this)">📋 Weekly Routine</button>
+  </div>
+
+  <!-- SUBS -->
+  <div class="hip-panel active" id="hip-subs">
+    <div class="group-bar-row"><div class="group-bar"><div class="group-bar-fill" id="bar-hip-subs"></div></div><div class="group-cnt" id="cnt-hip-subs">0/4</div></div>
+    <div data-group="hip-subs">
+      <div class="hx-card">
+        <div class="hx-top" onclick="toggleHx(this)">
+          <div class="hx-icon">🏆</div>
+          <div class="hx-info"><div class="hx-name">Hack Squat Machine</div><div class="hx-sub">Best back squat sub — 24 Hour Ontario has this</div></div>
+          <div class="hx-badge" onclick="markHxDone(event,this)">4×10</div>
+        </div>
+        <div class="hx-details"><p>Angled sled keeps torso upright — eliminates hip flexor loading that kills you in a barbell squat. Full lower body work, zero impingement.</p><p class="tip">💡 Use this as your PRIMARY squat on Day 5. Non-negotiable substitute.</p></div>
+      </div>
+      <div class="hx-card">
+        <div class="hx-top" onclick="toggleHx(this)">
+          <div class="hx-icon">🦵</div>
+          <div class="hx-info"><div class="hx-name">Leg Press (High Foot)</div><div class="hx-sub">📍 Leg Press Machine</div></div>
+          <div class="hx-badge" onclick="markHxDone(event,this)">4×12</div>
+        </div>
+        <div class="hx-details"><p>High foot placement. No hip flexor involvement — you're pushing through your legs with your back fully supported. Load it up.</p><p class="tip">💡 Great on heavy days when hack squat feels like too much.</p></div>
+      </div>
+      <div class="hx-card">
+        <div class="hx-top" onclick="toggleHx(this)">
+          <div class="hx-icon">🏋️</div>
+          <div class="hx-info"><div class="hx-name">Smith Machine Squat</div><div class="hx-sub">📍 Smith Machine — bar path is guided</div></div>
+          <div class="hx-badge" onclick="markHxDone(event,this)">3×12</div>
+        </div>
+        <div class="hx-details"><p>Feet slightly in front of body (not directly under). This forward foot position keeps torso upright reducing hip flexor depth and stress.</p><p class="tip">💡 Smith Machine lets you experiment with foot position safely.</p></div>
+      </div>
+      <div class="hx-card">
+        <div class="hx-top" onclick="toggleHx(this)">
+          <div class="hx-icon">🏅</div>
+          <div class="hx-info"><div class="hx-name">Goblet Squat (Dumbbell)</div><div class="hx-sub">📍 Dumbbell Rack — open floor</div></div>
+          <div class="hx-badge" onclick="markHxDone(event,this)">3×15</div>
+        </div>
+        <div class="hx-details"><p>Weight in front acts as counterbalance allowing an upright torso and deep squat with minimal hip flexor stress.</p><p class="tip">💡 Best bodyweight/light substitute when hip is flaring up — great form builder too.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STRETCHES -->
+  <div class="hip-panel" id="hip-stretch">
+    <div class="group-bar-row"><div class="group-bar"><div class="group-bar-fill" id="bar-hip-stretch"></div></div><div class="group-cnt" id="cnt-hip-stretch">0/5</div></div>
+    <div data-group="hip-stretch">
+      <div class="hx-card">
+        <div class="hx-top" onclick="toggleHx(this)">
+          <div class="hx-icon">🧘</div>
+          <div class="hx-info"><div class="hx-name">90/90 Hip Stretch</div><div class="hx-sub">Do daily — especially before lower body days</div></div>
+          <div class="hx-badge" onclick="markHxDone(event,this)">2min ea</div>
+        </div>
+        <div class="hx-details"><p>Sit with both legs at 90° angles. Front leg: hip external rotation. Back leg: hip internal rotation. Walk hands forward over front leg. Hold and breathe.</p><p class="tip">💡 The gold standard for hip mobility. Do this every single day.</p></div>
+      </div>
+      <div class="hx-card">
+        <div class="hx-top" onclick="toggleHx(this)">
+          <div class="hx-icon">🛋️</div>
+          <div class="hx-info"><div class="hx-name">Couch Stretch</div><div class="hx-sub">Use the wall at 24 Hour or the turf zone</div></div>
+          <div class="hx-badge" onclick="markHxDone(event,this)">90s ea</div>
+        </div>
+        <div class="hx-details"><p>Rear shin against wall, front foot forward in lunge. Slowly upright torso to feel front hip stretch. Intense — build up time gradually.</p><p class="tip">💡 Most effective psoas + hip flexor stretch that exists. Painful but worth it.</p></div>
+      </div>
+      <div class="hx-card">
+        <div class="hx-top" onclick="toggleHx(this)">
+          <div class="hx-icon">🙆</div>
+          <div class="hx-info"><div class="hx-name">Supine Psoas Stretch</div><div class="hx-sub">Mat or turf zone floor</div></div>
+          <div class="hx-badge" onclick="markHxDone(event,this)">60s ea</div>
+        </div>
+        <div class="hx-details"><p>Lie on back at edge of bench/box. Let one leg hang off the side while holding the other knee to chest. The hanging leg gently stretches the psoas.</p><p class="tip">💡 Gentle and hip-impingement safe — great post-workout.</p></div>
+      </div>
+      <div class="hx-card">
+        <div class="hx-top" onclick="toggleHx(this)">
+          <div class="hx-icon">🕊️</div>
+          <div class="hx-info"><div class="hx-name">Pigeon Pose</div><div class="hx-sub">Mat or stretching area</div></div>
+          <div class="hx-badge" onclick="markHxDone(event,this)">90s ea</div>
+        </div>
+        <div class="hx-details"><p>From plank, bring one knee to wrist and lay it down. Back leg extended. Walk hands forward and lower chest. Deep glute + hip capsule stretch.</p><p class="tip">💡 24 Hour's stretch area is perfect for this. Add it to every cool-down.</p></div>
+      </div>
+      <div class="hx-card">
+        <div class="hx-top" onclick="toggleHx(this)">
+          <div class="hx-icon">🌊</div>
+          <div class="hx-info"><div class="hx-name">Standing Hip Flexor Lunge Stretch</div><div class="hx-sub">Open floor — no equipment</div></div>
+          <div class="hx-badge" onclick="markHxDone(event,this)">60s ea</div>
+        </div>
+        <div class="hx-details"><p>Low lunge. Squeeze rear glute and tuck pelvis under slightly to deepen the stretch in the front hip. Reach opposite arm up for extra elongation.</p><p class="tip">💡 Glute squeeze is the key — it creates a bigger stretch passively. Don't skip it.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STRENGTHENING -->
+  <div class="hip-panel" id="hip-strength">
+    <div class="group-bar-row"><div class="group-bar"><div class="group-bar-fill" id="bar-hip-strength"></div></div><div class="group-cnt" id="cnt-hip-strength">0/4</div></div>
+    <div data-group="hip-strength">
+      <div class="hx-card">
+        <div class="hx-top" onclick="toggleHx(this)">
+          <div class="hx-icon">🔗</div>
+          <div class="hx-info"><div class="hx-name">Cable Hip Flexion</div><div class="hx-sub">📍 Cable Machine — ankle strap, low pulley</div></div>
+          <div class="hx-badge" onclick="markHxDone(event,this)">3×12 ea</div>
+        </div>
+        <div class="hx-details"><p>Ankle strap on low cable. Stand facing away. Lift knee to hip height, controlling the return. Builds hip flexor strength in a controlled range — rehab-safe.</p><p class="tip">💡 Strengthening the hip flexor through its range = fewer impingement flare-ups.</p></div>
+      </div>
+      <div class="hx-card">
+        <div class="hx-top" onclick="toggleHx(this)">
+          <div class="hx-icon">💀</div>
+          <div class="hx-info"><div class="hx-name">Dead Bug</div><div class="hx-sub">Mat / turf zone — no equipment</div></div>
+          <div class="hx-badge" onclick="markHxDone(event,this)">3×10 ea</div>
+        </div>
+        <div class="hx-details"><p>Lie on back, arms up, knees bent at 90°. Lower opposite arm + leg slowly while pressing low back into floor. Return and switch. Core must stay braced the whole time.</p><p class="tip">💡 This exercise protects your hip flexor by teaching your core to stabilize — key for impingement.</p></div>
+      </div>
+      <div class="hx-card">
+        <div class="hx-top" onclick="toggleHx(this)">
+          <div class="hx-icon">🔱</div>
+          <div class="hx-info"><div class="hx-name">Copenhagen Plank</div><div class="hx-sub">Bench + mat — adductor + core</div></div>
+          <div class="hx-badge" onclick="markHxDone(event,this)">3×20s ea</div>
+        </div>
+        <div class="hx-details"><p>Side plank with top foot on bench. Bottom foot can be on floor or lifted. Hold. Strengthens adductors, stabilizes hip — reduces impingement risk over time.</p><p class="tip">💡 Very challenging. Start with bottom foot on the floor until you build up.</p></div>
+      </div>
+      <div class="hx-card">
+        <div class="hx-top" onclick="toggleHx(this)">
+          <div class="hx-icon">🦾</div>
+          <div class="hx-info"><div class="hx-name">Banded Clamshells</div><div class="hx-sub">Resistance band — mat or turf zone</div></div>
+          <div class="hx-badge" onclick="markHxDone(event,this)">3×20 ea</div>
+        </div>
+        <div class="hx-details"><p>Lie on side, band above knees, hips stacked. Feet together, open top knee like a clamshell. Hold 1 sec at top. Slow return. Activates glute med — reduces hip compensations.</p><p class="tip">💡 Grab a resistance band from your bag or 24 Hour's TRX/accessory area.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WEEKLY -->
+  <div class="hip-panel" id="hip-weekly">
+    <div class="info-box"><h4>📋 Hip Flexor Weekly Routine</h4><p>Add these into your existing workout days. Won't add more than 10 min — just consistency.</p></div>
+    <table class="week-table">
+      <tr><th>Day</th><th>Workout</th><th>Hip Flexor Add-On</th></tr>
+      <tr><td class="day">Day 1</td><td class="focus">Glutes &amp; Quads</td><td>90/90 stretch · Clamshells pre-workout</td></tr>
+      <tr><td class="day">Day 2</td><td class="focus">Back &amp; Biceps</td><td>Couch Stretch · Dead Bug 3×10</td></tr>
+      <tr><td class="day">Day 3</td><td class="focus">Glutes &amp; Hams</td><td>Pigeon Pose · Standing Lunge Stretch</td></tr>
+      <tr><td class="day">Day 4</td><td class="focus">Tris &amp; Shoulders</td><td>90/90 + Cable Hip Flexion 3×12</td></tr>
+      <tr><td class="day">Day 5</td><td class="focus">Full Body</td><td>Supine Psoas + Copenhagen Plank</td></tr>
+      <tr><td class="day">Rest</td><td class="focus">Recovery</td><td>Full stretch routine 10 min — all 5 stretches</td></tr>
+    </table>
+  </div>
+</div>
+
+</main>
+
+<script>
+// ── STORAGE ──
+const KEY = 'workout24hr_v1';
+let S = {};
+try { S = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e) { S={}; }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} }
+
+// ── TOTALS per group ──
+const GROUPS = {
+  'warmup': ['warmup-lo','warmup-up'],
+  'day1': ['day1-g1','day1-g2'],
+  'day2': ['day2-g1','day2-g2'],
+  'day3': ['day3-g1','day3-g2'],
+  'day4': ['day4-g1','day4-g2'],
+  'day5': ['day5-g1','day5-g2','day5-g3'],
+  'core': ['core-g1','core-g2','core-g3'],
+  'cooldown': ['cooldown-s','cooldown-f']
+};
+const HIP_GROUPS = ['hip-subs','hip-stretch','hip-strength'];
+
+// ── TAB SWITCH ──
+function switchTab(id, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ── HIP SUB-TAB ──
+function switchHip(id, btn) {
+  document.querySelectorAll('.hip-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.hip-tab').forEach(b=>b.classList.remove('active'));
+  document.getElementById('hip-'+id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ── TOGGLE EX CARD ──
+function toggleCard(topEl) {
+  const card = topEl.closest('.ex-card');
+  card.classList.toggle('open');
+}
+
+// ── MARK EX DONE ──
+function markDone(e, badge) {
+  e.stopPropagation();
+  const card = badge.closest('.ex-card');
+  card.classList.toggle('done');
+  const uid = getUid(card);
+  S[uid] = card.classList.contains('done');
+  save();
+  updateAllBars();
+}
+
+// ── WU TOGGLE ──
+function toggleWu(card) {
+  card.classList.toggle('done');
+  const uid = getUid(card);
+  S[uid] = card.classList.contains('done');
+  save();
+  updateAllBars();
+}
+
+// ── HX CARD TOGGLE ──
+function toggleHx(topEl) {
+  const card = topEl.closest('.hx-card');
+  card.classList.toggle('open');
+}
+
+function markHxDone(e, badge) {
+  e.stopPropagation();
+  const card = badge.closest('.hx-card');
+  card.classList.toggle('done');
+  const uid = getUid(card);
+  S[uid] = card.classList.contains('done');
+  save();
+  updateAllBars();
+}
+
+// ── UID ──
+let _c = 0;
+function getUid(el) {
+  if (!el.dataset.uid) el.dataset.uid = 'u' + _c++;
+  return el.dataset.uid;
+}
+
+// ── BARS ──
+function updateAllBars() {
+  let totalDone = 0, totalAll = 0;
+
+  // Sub-groups
+  document.querySelectorAll('[data-group]').forEach(grp => {
+    const gid = grp.dataset.group;
+    if (!gid) return;
+    const cards = grp.querySelectorAll('.ex-card, .wu-card, .hx-card');
+    if (!cards.length) return;
+    const done = Array.from(cards).filter(c=>c.classList.contains('done')).length;
+    const total = cards.length;
+    totalDone += done; totalAll += total;
+    const bar = document.getElementById('bar-' + gid);
+    const cnt = document.getElementById('cnt-' + gid);
+    if (bar) bar.style.width = (total ? (done/total*100) : 0) + '%';
+    if (cnt) cnt.textContent = done + '/' + total;
+  });
+
+  // Circle per day
+  ['warmup','day1','day2','day3','day4','day5','core','cooldown'].forEach(day => {
+    const tab = document.getElementById('tab-'+day);
+    if (!tab) return;
+    const cards = tab.querySelectorAll('.ex-card, .wu-card');
+    const done = Array.from(cards).filter(c=>c.classList.contains('done')).length;
+    const total = cards.length;
+    updateCircle(day, done, total);
+  });
+
+  // Hip overall circle n/a — just overall bar
+  const pct = totalAll ? Math.round(totalDone/totalAll*100) : 0;
+  document.getElementById('overall-fill').style.width = pct + '%';
+}
+
+function updateCircle(day, done, total) {
+  const circ = document.getElementById('circ-'+day);
+  const pctEl = document.getElementById('pct-'+day);
+  if (!circ || !pctEl) return;
+  const pct = total ? done/total : 0;
+  const dash = 138;
+  circ.style.strokeDashoffset = dash - (pct * dash);
+  pctEl.textContent = Math.round(pct*100) + '%';
+}
+
+// ── RESTORE ──
+function restore() {
+  let idx = 0;
+  const allCards = document.querySelectorAll('.ex-card, .wu-card, .hx-card');
+  allCards.forEach(el => {
+    el.dataset.uid = 'u' + idx++;
+    if (S[el.dataset.uid]) el.classList.add('done');
+  });
+  _c = idx;
+  updateAllBars();
+}
+
+// ── RESET ──
+function resetAll() {
+  if (!confirm('Reset all progress for today?')) return;
+  S = {}; save();
+  document.querySelectorAll('.ex-card, .wu-card, .hx-card').forEach(c => c.classList.remove('done','open'));
+  updateAllBars();
+}
+
+document.addEventListener('DOMContentLoaded', restore);
+</script>
+</body>
+</html>
